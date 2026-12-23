@@ -231,6 +231,8 @@
         display: block;
         width: 100%;
         min-width: 680px;
+        max-height: 440px;
+        margin: 0 auto;
         height: auto;
     }
 

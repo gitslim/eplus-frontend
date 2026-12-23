@@ -170,7 +170,7 @@
 
     <!-- 2. TREND CALLOUT -->
     <section class="ep-section ep-section--white ep-section--tight">
-        <div class="container">
+        <div class="ep-fluid">
             <div class="ep-callout">
                 <p class="ep-callout__title">{$t('power_centers_page.trend_title')}</p>
                 <p class="ep-callout__text">{$t('power_centers_page.trend_text')}</p>
@@ -180,7 +180,7 @@
 
     <!-- 3. 5 REASONS -->
     <section class="ep-section ep-section--gray">
-        <div class="container">
+        <div class="ep-fluid">
             <h2 class="title titlefor ep-heading">{$t('power_centers_page.reasons_title')}</h2>
             <div class="ep-reasons-grid">
                 {#each reasons as item}
@@ -196,7 +196,7 @@
 
     <!-- 4. POWER CENTER SELECTION TABLE -->
     <section class="ep-section ep-section--white">
-        <div class="container">
+        <div class="ep-fluid">
             <h2 id="selection-table-heading" class="title titlefor ep-heading">
                 {$t('power_centers_page.selection_title')}
             </h2>
@@ -237,7 +237,7 @@
 
     <!-- 5. GPU PRICE LIST -->
     <section id="price-list" class="ep-section ep-section--gray">
-        <div class="container">
+        <div class="ep-fluid">
             <div class="ep-price-header">
                 <div class="ep-price-header__text">
                     <h2 id="gpu-price-heading" class="title titlefor ep-heading ep-heading--compact">
@@ -444,7 +444,7 @@
 
     <!-- 6. INDEPENDENT ENERGY + GENERATED ENERGY CARD -->
     <section class="ep-section ep-section--white">
-        <div class="container">
+        <div class="ep-fluid">
             <h2 class="title titlefor ep-heading">{$t('power_centers_page.independent_title')}</h2>
 
             <div class="ep-split">
@@ -476,7 +476,7 @@
 
     <!-- 7. COGENERATION SCHEME -->
     <section class="ep-section ep-section--white ep-section--pt-tight">
-        <div class="container">
+        <div class="ep-fluid">
             <h2 class="title titlefor ep-heading ep-heading--compact">{$t('power_centers_page.scheme_title')}</h2>
             <p class="ep-lead mb-5">{$t('power_centers_page.scheme_subtitle')}</p>
             <CogenerationScheme />
@@ -485,7 +485,7 @@
 
     <!-- 8. COGENERATION EFFICIENCY -->
     <section class="ep-section ep-section--gray">
-        <div class="container">
+        <div class="ep-fluid">
             <h2 class="title titlefor ep-heading">{$t('power_centers_page.eff_title')}</h2>
             <div class="ep-prose">
                 <p>{$t('power_centers_page.eff_p1')}</p>
@@ -497,7 +497,7 @@
 
     <!-- 9. DESIGN SCOPE -->
     <section class="ep-section ep-section--white">
-        <div class="container">
+        <div class="ep-fluid">
             <h2 class="title titlefor ep-heading">{$t('power_centers_page.design_title')}</h2>
             <p class="ep-design-lead">{$t('power_centers_page.design_lead')}</p>
             <ul class="ep-check-list">
@@ -518,7 +518,7 @@
 
     <!-- 10. WORK ALGORITHM (12 STEPS — matches site .logic__item timeline) -->
     <section class="ep-section ep-section--gray">
-        <div class="container">
+        <div class="ep-fluid">
             <div class="text-center ep-section-head">
                 <h2 class="title titlefor ep-heading ep-heading--compact has-text-centered">
                     {$t('power_centers_page.algo_title')}
@@ -539,7 +539,7 @@
 
     <!-- 11. BOTTOM DARK CTA BANNER -->
     <section class="ep-cta-banner">
-        <div class="container ep-cta-banner__inner">
+        <div class="ep-fluid ep-cta-banner__inner">
             <div class="ep-cta-banner__text">
                 <h2 class="title has-text-white has-text-weight-normal ep-cta-banner__title">
                     {$t('power_centers_page.cta_title')}
@@ -609,8 +609,12 @@
         background-color: #ffffff;
     }
 
+    .ep-fluid {
+        width: 100%;
+    }
+
     .ep-section {
-        padding: 5.25rem 1.5rem 4.25rem;
+        padding: 5.25rem 4.5rem 4.25rem;
 
         &--white {
             background-color: #ffffff;
@@ -621,11 +625,23 @@
         }
 
         &--tight {
-            padding: 3rem 1.5rem;
+            padding: 3rem 4.5rem;
         }
 
         &--pt-tight {
             padding-top: 2.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            padding: 4.5rem 3rem 3.75rem;
+
+            &--tight {
+                padding: 2.5rem 3rem;
+            }
+
+            &--pt-tight {
+                padding-top: 2.25rem;
+            }
         }
 
         @media (max-width: 768px) {
@@ -749,7 +765,11 @@
     .ep-hero__body {
         position: relative;
         z-index: 2;
-        padding: 6.5rem 3rem 5rem;
+        padding: 6.5rem 4.5rem 5rem;
+
+        @media (max-width: 1024px) {
+            padding: 5.5rem 3rem 4rem;
+        }
 
         @media (max-width: 768px) {
             padding: 4.5rem 1rem 3.5rem;
@@ -1024,7 +1044,8 @@
     }
 
     .ep-price-header__text {
-        max-width: 680px;
+        flex: 1 1 520px;
+        max-width: 900px;
     }
 
     .ep-brand-tabs {
@@ -1439,7 +1460,7 @@
         display: flex;
         flex-direction: column;
         gap: 18px;
-        max-width: 1040px;
+        max-width: 100%;
 
         li {
             display: flex;
@@ -1579,7 +1600,11 @@
     .ep-cta-banner {
         background-color: $ep-dark;
         color: #ffffff;
-        padding: 3.5rem 1.5rem;
+        padding: 3.5rem 4.5rem;
+
+        @media (max-width: 1024px) {
+            padding: 3rem 3rem;
+        }
 
         @media (max-width: 768px) {
             padding: 2.75rem 1rem;
