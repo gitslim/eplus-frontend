@@ -116,54 +116,52 @@
     <section class="hero is-medium ep-hero">
         <div class="ep-hero__overlay"></div>
         <div class="hero-body ep-hero__body">
-            <div class="container">
-                <div class="columns">
-                    <div class="column is-7-desktop is-10-tablet ep-hero__content">
-                        <h2 class="title titlefor has-text-white has-text-weight-normal ep-hero__title">
-                            {$t('power_centers_page.hero_title')}
-                        </h2>
-                        <p class="ep-hero__subtitle">{$t('power_centers_page.hero_subtitle')}</p>
-                        <p class="ep-hero__desc">{$t('power_centers_page.hero_desc')}</p>
-                        <p class="ep-hero__badge">{$t('power_centers_page.hero_badge')}</p>
-                        <div class="ep-hero__actions">
-                            <Modal>
-                                <div slot="trigger" let:open>
-                                    <button
-                                        type="button"
-                                        class="button is-primary is-large is-raunded ep-cta-btn"
-                                        on:click={() => { heroSubmitted = false; open(); }}
-                                    >
-                                        {$t('power_centers_page.hero_cta')}
-                                    </button>
+            <div class="columns">
+                <div class="column is-7-desktop is-10-tablet ep-hero__content">
+                    <h2 class="title titlefor has-text-white has-text-weight-normal ep-hero__title">
+                        {$t('power_centers_page.hero_title')}
+                    </h2>
+                    <p class="ep-hero__subtitle">{$t('power_centers_page.hero_subtitle')}</p>
+                    <p class="ep-hero__desc">{$t('power_centers_page.hero_desc')}</p>
+                    <p class="ep-hero__badge">{$t('power_centers_page.hero_badge')}</p>
+                    <div class="ep-hero__actions">
+                        <Modal>
+                            <div slot="trigger" let:open>
+                                <button
+                                    type="button"
+                                    class="button is-primary is-large is-raunded ep-cta-btn"
+                                    on:click={() => { heroSubmitted = false; open(); }}
+                                >
+                                    {$t('power_centers_page.hero_cta')}
+                                </button>
+                            </div>
+                            <div slot="content" class="modal-content" let:store={{ close }}>
+                                <div class="box">
+                                    {#if heroSubmitted}
+                                        <div class="notification is-light is-success">
+                                            <button type="button" class="delete" on:click={close}></button>
+                                            {$t('form.request_accepted')}
+                                        </div>
+                                    {:else}
+                                        <h3 class="title is-4 mb-4">{$t('power_centers_page.modal_title_calc')}</h3>
+                                        <ContactForm
+                                            lead={{ title: 'Энергоцентры: Рассчитать стоимость', comments: 'Заявка с первого экрана страницы Проектирование энергоцентров' }}
+                                            on:success={() => { reachGoal(); heroSubmitted = true; }}
+                                        />
+                                    {/if}
                                 </div>
-                                <div slot="content" class="modal-content" let:store={{ close }}>
-                                    <div class="box">
-                                        {#if heroSubmitted}
-                                            <div class="notification is-light is-success">
-                                                <button type="button" class="delete" on:click={close}></button>
-                                                {$t('form.request_accepted')}
-                                            </div>
-                                        {:else}
-                                            <h3 class="title is-4 mb-4">{$t('power_centers_page.modal_title_calc')}</h3>
-                                            <ContactForm
-                                                lead={{ title: 'Энергоцентры: Рассчитать стоимость', comments: 'Заявка с первого экрана страницы Проектирование энергоцентров' }}
-                                                on:success={() => { reachGoal(); heroSubmitted = true; }}
-                                            />
-                                        {/if}
-                                    </div>
-                                </div>
-                            </Modal>
-                        </div>
-                        <div class="subtitle ep-hero__phone">
-                            <a
-                                rel="external"
-                                class="has-text-white zphone"
-                                href="tel:+74957907697"
-                            >
-                                <Icon icon={faPhone} />
-                                <span class="callibri_phone zphone">+7 (495) 790-76-97</span>
-                            </a>
-                        </div>
+                            </div>
+                        </Modal>
+                    </div>
+                    <div class="subtitle ep-hero__phone">
+                        <a
+                            rel="external"
+                            class="has-text-white zphone"
+                            href="tel:+74957907697"
+                        >
+                            <Icon icon={faPhone} />
+                            <span class="callibri_phone zphone">+7 (495) 790-76-97</span>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -751,10 +749,10 @@
     .ep-hero__body {
         position: relative;
         z-index: 2;
-        padding: 6.5rem 1.5rem 5rem;
+        padding: 6.5rem 4.5rem 5rem;
 
         @media (max-width: 768px) {
-            padding: 4.5rem 1rem 3.5rem;
+            padding: 4.5rem 1.5rem 3.5rem;
         }
     }
 
