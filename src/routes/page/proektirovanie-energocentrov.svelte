@@ -749,10 +749,10 @@
     .ep-hero__body {
         position: relative;
         z-index: 2;
-        padding: 6.5rem 4.5rem 5rem;
+        padding: 6.5rem 3rem 5rem;
 
         @media (max-width: 768px) {
-            padding: 4.5rem 1.5rem 3.5rem;
+            padding: 4.5rem 1rem 3.5rem;
         }
     }
 
