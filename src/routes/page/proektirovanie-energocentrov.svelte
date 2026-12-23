@@ -86,7 +86,7 @@
     $: priceLead = {
         title: selectedPower
             ? `Запрос КП на ГПУ ${formatPower(selectedPower, 'ru')} кВт`
-            : 'Запрос КП со страницы Энергоцентры (Прайс-лист на ГПУ)',
+            : 'Запрос КП со страницы Энергоцентры (Прайс-лист на энергоцентры на базе ГПУ)',
         comments: selectedPower
             ? `Интересует ГПУ мощностью ${formatPower(selectedPower, 'ru')} кВт (${brandFilter === 'all' ? 'Weichai / MWM' : brandFilter.toUpperCase()})`
             : `Страница: Проектирование энергоцентров (${brandFilter === 'all' ? 'Weichai / MWM' : brandFilter.toUpperCase()})`
@@ -121,9 +121,7 @@
                     <h2 class="title titlefor has-text-white has-text-weight-normal ep-hero__title">
                         {$t('power_centers_page.hero_title')}
                     </h2>
-                    <p class="ep-hero__subtitle">{$t('power_centers_page.hero_subtitle')}</p>
                     <p class="ep-hero__desc">{$t('power_centers_page.hero_desc')}</p>
-                    <p class="ep-hero__badge">{$t('power_centers_page.hero_badge')}</p>
                     <div class="ep-hero__actions">
                         <Modal>
                             <div slot="trigger" let:open>
@@ -793,42 +791,17 @@
         }
     }
 
-    .ep-hero__subtitle {
-        font-size: 22px;
-        font-weight: 400;
-        color: #ffffff;
-        line-height: 1.4;
-        margin: 0 0 0.85rem;
-
-        @media (max-width: 768px) {
-            font-size: 19px;
-        }
-    }
-
     .ep-hero__desc {
         font-size: 18px;
         font-weight: 400;
         color: rgba(255, 255, 255, 0.9);
         line-height: 1.65;
-        margin: 0 0 1.15rem;
+        margin: 0 0 1.9rem;
         max-width: 560px;
 
         @media (max-width: 768px) {
             font-size: 16px;
         }
-    }
-
-    .ep-hero__badge {
-        display: inline-block;
-        border-left: 3px solid $ep-orange;
-        padding: 2px 0 2px 12px;
-        font-size: 14px;
-        font-weight: 400;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-        color: rgba(255, 255, 255, 0.9);
-        line-height: 1.4;
-        margin: 0 0 1.9rem;
     }
 
     .ep-hero__phone {

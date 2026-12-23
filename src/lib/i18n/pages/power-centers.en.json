@@ -4,13 +4,11 @@
     "meta_description": "Design and turnkey construction of autonomous power centers based on gas-piston (GPU) and gas-turbine (GTU) units from 300 kW to 30 MW. Weichai & MWM price list.",
     "meta_h1": "Industrial Power Center Engineering. Feasibility studies, special design sections, and cost estimation.",
 
-    "hero_badge": "Power center in design and construction",
-    "hero_title": "Power Centers",
-    "hero_subtitle": "Design and construction of autonomous power centers",
+    "hero_title": "Autonomous Natural Gas Power Centers",
     "hero_desc": "Reliable electricity and heat supply for industrial, infrastructure, and commercial facilities.",
     "hero_cta": "Calculate cost",
 
-    "trend_title": "Energy autonomy is a key trend in modern power engineering.",
+    "trend_title": "Energy independence is a key trend in modern power engineering.",
     "trend_text": "Large energy consumers are no longer willing to subsidize centralized generation or deepen their dependence on utility grids and rising tariffs. An on-site power center becomes the clear alternative to traditional power supply.",
 
     "reasons_title": "5 reasons why on-site power centers are gaining popularity",
@@ -75,7 +73,7 @@
     "sel_7_relevance": "Load fluctuates sharply or seamless transfer bridging is required",
     "sel_7_objects": "Variable-load sites, data centers, off-grid installations",
 
-    "price_title": "Gas-Piston Unit (GPU) Price List",
+    "price_title": "Price list for GPU-based power centers",
     "price_subtitle": "Estimated costs for gas-piston genset supply (Weichai and MWM), design engineering, installation, and commissioning works.",
     "price_filter_all": "All brands",
     "price_filter_weichai": "Weichai GPU",
