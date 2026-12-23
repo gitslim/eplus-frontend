@@ -5,6 +5,8 @@
 <script>
     import { t } from 'svelte-i18n'
     import { session } from '$app/stores'
+    import Icon from 'fa-svelte'
+    import { faPhone } from '@fortawesome/free-solid-svg-icons'
     import HiddenH1 from '$lib/components/HiddenH1.svelte'
     import Modal from '$lib/components/Modal.svelte'
     import ContactForm from '$lib/components/ContactForm.svelte'
@@ -77,8 +79,7 @@
         const n = idx + 1
         return {
             num: n < 10 ? `0${n}` : `${n}`,
-            title: $t(`power_centers_page.algo_${n}`),
-            showArrow: n % 4 !== 0
+            title: $t(`power_centers_page.algo_${n}`)
         }
     })
 
@@ -112,42 +113,58 @@
 
 <main class="ep-page">
     <!-- 1. HERO SECTION -->
-    <section class="ep-hero">
+    <section class="hero is-medium ep-hero">
         <div class="ep-hero__overlay"></div>
-        <div class="ep-container ep-hero__inner">
-            <div class="ep-hero__content">
-                <span class="ep-hero__badge">{$t('power_centers_page.hero_badge')}</span>
-                <h2 class="ep-hero__title">{$t('power_centers_page.hero_title')}</h2>
-                <p class="ep-hero__subtitle">{$t('power_centers_page.hero_subtitle')}</p>
-                <p class="ep-hero__desc">{$t('power_centers_page.hero_desc')}</p>
-                <div class="ep-hero__actions">
-                    <Modal>
-                        <div slot="trigger" let:open>
-                            <button
-                                type="button"
-                                class="ep-btn-primary"
-                                on:click={() => { heroSubmitted = false; open(); }}
-                            >
-                                {$t('power_centers_page.hero_cta')}
-                            </button>
-                        </div>
-                        <div slot="content" class="modal-content" let:store={{ close }}>
-                            <div class="box">
-                                {#if heroSubmitted}
-                                    <div class="notification is-light is-success">
-                                        <button type="button" class="delete" on:click={close}></button>
-                                        {$t('form.request_accepted')}
+        <div class="hero-body ep-hero__body">
+            <div class="container">
+                <div class="columns">
+                    <div class="column is-7-desktop is-10-tablet ep-hero__content">
+                        <h2 class="title titlefor has-text-white has-text-weight-normal ep-hero__title">
+                            {$t('power_centers_page.hero_title')}
+                        </h2>
+                        <p class="ep-hero__subtitle">{$t('power_centers_page.hero_subtitle')}</p>
+                        <p class="ep-hero__desc">{$t('power_centers_page.hero_desc')}</p>
+                        <p class="ep-hero__badge">{$t('power_centers_page.hero_badge')}</p>
+                        <div class="ep-hero__actions">
+                            <Modal>
+                                <div slot="trigger" let:open>
+                                    <button
+                                        type="button"
+                                        class="button is-primary is-large is-raunded ep-cta-btn"
+                                        on:click={() => { heroSubmitted = false; open(); }}
+                                    >
+                                        {$t('power_centers_page.hero_cta')}
+                                    </button>
+                                </div>
+                                <div slot="content" class="modal-content" let:store={{ close }}>
+                                    <div class="box">
+                                        {#if heroSubmitted}
+                                            <div class="notification is-light is-success">
+                                                <button type="button" class="delete" on:click={close}></button>
+                                                {$t('form.request_accepted')}
+                                            </div>
+                                        {:else}
+                                            <h3 class="title is-4 mb-4">{$t('power_centers_page.modal_title_calc')}</h3>
+                                            <ContactForm
+                                                lead={{ title: 'Энергоцентры: Рассчитать стоимость', comments: 'Заявка с первого экрана страницы Проектирование энергоцентров' }}
+                                                on:success={() => { reachGoal(); heroSubmitted = true; }}
+                                            />
+                                        {/if}
                                     </div>
-                                {:else}
-                                    <h3 class="title is-4 mb-4">{$t('power_centers_page.modal_title_calc')}</h3>
-                                    <ContactForm
-                                        lead={{ title: 'Энергоцентры: Рассчитать стоимость', comments: 'Заявка с первого экрана страницы Проектирование энергоцентров' }}
-                                        on:success={() => { reachGoal(); heroSubmitted = true; }}
-                                    />
-                                {/if}
-                            </div>
+                                </div>
+                            </Modal>
                         </div>
-                    </Modal>
+                        <div class="subtitle ep-hero__phone">
+                            <a
+                                rel="external"
+                                class="has-text-white zphone"
+                                href="tel:+74957907697"
+                            >
+                                <Icon icon={faPhone} />
+                                <span class="callibri_phone zphone">+7 (495) 790-76-97</span>
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -155,7 +172,7 @@
 
     <!-- 2. TREND CALLOUT -->
     <section class="ep-section ep-section--white ep-section--tight">
-        <div class="ep-container">
+        <div class="container">
             <div class="ep-callout">
                 <p class="ep-callout__title">{$t('power_centers_page.trend_title')}</p>
                 <p class="ep-callout__text">{$t('power_centers_page.trend_text')}</p>
@@ -165,12 +182,11 @@
 
     <!-- 3. 5 REASONS -->
     <section class="ep-section ep-section--gray">
-        <div class="ep-container">
-            <div class="ep-accent-bar"></div>
-            <h2 class="ep-heading">{$t('power_centers_page.reasons_title')}</h2>
+        <div class="container">
+            <h2 class="title titlefor ep-heading">{$t('power_centers_page.reasons_title')}</h2>
             <div class="ep-reasons-grid">
                 {#each reasons as item}
-                    <article class="ep-reason-card">
+                    <article class="box ep-reason-card">
                         <div class="ep-reason-card__num">{item.num}</div>
                         <h3 class="ep-reason-card__title">{item.title}</h3>
                         <p class="ep-reason-card__text">{item.text}</p>
@@ -182,9 +198,10 @@
 
     <!-- 4. POWER CENTER SELECTION TABLE -->
     <section class="ep-section ep-section--white">
-        <div class="ep-container">
-            <div class="ep-accent-bar"></div>
-            <h2 id="selection-table-heading" class="ep-heading">{$t('power_centers_page.selection_title')}</h2>
+        <div class="container">
+            <h2 id="selection-table-heading" class="title titlefor ep-heading">
+                {$t('power_centers_page.selection_title')}
+            </h2>
 
             <div
                 tabindex="0"
@@ -220,16 +237,15 @@
         </div>
     </section>
 
-    <!-- 5. GPU PRICE LIST (REPLACES CALCULATOR) -->
+    <!-- 5. GPU PRICE LIST -->
     <section id="price-list" class="ep-section ep-section--gray">
-        <div class="ep-container">
+        <div class="container">
             <div class="ep-price-header">
                 <div class="ep-price-header__text">
-                    <div class="ep-accent-bar"></div>
-                    <h2 id="gpu-price-heading" class="ep-heading ep-heading--compact">
+                    <h2 id="gpu-price-heading" class="title titlefor ep-heading ep-heading--compact">
                         {$t('power_centers_page.price_title')}
                     </h2>
-                    <p class="ep-lead-muted">{$t('power_centers_page.price_subtitle')}</p>
+                    <p class="ep-lead">{$t('power_centers_page.price_subtitle')}</p>
                 </div>
 
                 <div class="ep-brand-tabs" role="group" aria-label="{$t('power_centers_page.price_title')}">
@@ -392,7 +408,7 @@
                             <div slot="trigger" let:open>
                                 <button
                                     type="button"
-                                    class="ep-btn-primary ep-btn-primary--sm"
+                                    class="button is-primary is-medium is-raunded ep-cta-btn ep-cta-btn--sm"
                                     on:click={() => { priceSubmitted = false; open(); }}
                                 >
                                     {$t('power_centers_page.price_cta_button')}
@@ -430,9 +446,8 @@
 
     <!-- 6. INDEPENDENT ENERGY + GENERATED ENERGY CARD -->
     <section class="ep-section ep-section--white">
-        <div class="ep-container">
-            <div class="ep-accent-bar"></div>
-            <h2 class="ep-heading">{$t('power_centers_page.independent_title')}</h2>
+        <div class="container">
+            <h2 class="title titlefor ep-heading">{$t('power_centers_page.independent_title')}</h2>
 
             <div class="ep-split">
                 <div class="ep-split__text">
@@ -462,20 +477,18 @@
     </section>
 
     <!-- 7. COGENERATION SCHEME -->
-    <section class="ep-section ep-section--white ep-section--pt0">
-        <div class="ep-container">
-            <div class="ep-accent-bar"></div>
-            <h2 class="ep-heading ep-heading--compact">{$t('power_centers_page.scheme_title')}</h2>
-            <p class="ep-lead-muted mb-5">{$t('power_centers_page.scheme_subtitle')}</p>
+    <section class="ep-section ep-section--white ep-section--pt-tight">
+        <div class="container">
+            <h2 class="title titlefor ep-heading ep-heading--compact">{$t('power_centers_page.scheme_title')}</h2>
+            <p class="ep-lead mb-5">{$t('power_centers_page.scheme_subtitle')}</p>
             <CogenerationScheme />
         </div>
     </section>
 
     <!-- 8. COGENERATION EFFICIENCY -->
     <section class="ep-section ep-section--gray">
-        <div class="ep-container">
-            <div class="ep-accent-bar"></div>
-            <h2 class="ep-heading">{$t('power_centers_page.eff_title')}</h2>
+        <div class="container">
+            <h2 class="title titlefor ep-heading">{$t('power_centers_page.eff_title')}</h2>
             <div class="ep-prose">
                 <p>{$t('power_centers_page.eff_p1')}</p>
                 <p>{$t('power_centers_page.eff_p2')}</p>
@@ -486,30 +499,40 @@
 
     <!-- 9. DESIGN SCOPE -->
     <section class="ep-section ep-section--white">
-        <div class="ep-container">
-            <div class="ep-accent-bar"></div>
-            <h2 class="ep-heading">{$t('power_centers_page.design_title')}</h2>
+        <div class="container">
+            <h2 class="title titlefor ep-heading">{$t('power_centers_page.design_title')}</h2>
             <p class="ep-design-lead">{$t('power_centers_page.design_lead')}</p>
-            <ul class="ep-bullet-list">
+            <ul class="ep-check-list">
                 {#each designItems as item}
-                    <li>{item}</li>
+                    <li>
+                        <span class="ep-check-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="10.25" stroke="#f60" stroke-width="1.8" />
+                                <path d="M7.5 12.3L10.6 15.4L16.8 8.8" stroke="#f60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </span>
+                        <span class="ep-check-text">{item}</span>
+                    </li>
                 {/each}
             </ul>
         </div>
     </section>
 
-    <!-- 10. WORK ALGORITHM (12 STEPS) -->
+    <!-- 10. WORK ALGORITHM (12 STEPS — matches site .logic__item timeline) -->
     <section class="ep-section ep-section--gray">
-        <div class="ep-container">
-            <div class="ep-accent-bar"></div>
-            <h2 class="ep-heading ep-heading--compact">{$t('power_centers_page.algo_title')}</h2>
-            <p class="ep-lead-muted mb-5">{$t('power_centers_page.algo_subtitle')}</p>
+        <div class="container">
+            <div class="text-center ep-section-head">
+                <h2 class="title titlefor ep-heading ep-heading--compact has-text-centered">
+                    {$t('power_centers_page.algo_title')}
+                </h2>
+                <p class="ep-lead has-text-centered">{$t('power_centers_page.algo_subtitle')}</p>
+            </div>
 
-            <ol class="ep-algo-grid">
+            <ol class="ep-logic-grid">
                 {#each algoSteps as step}
-                    <li class="ep-algo-card" class:has-arrow={step.showArrow}>
-                        <span class="ep-algo-card__num">{step.num}</span>
-                        <span class="ep-algo-card__title">{step.title}</span>
+                    <li class="ep-logic-item">
+                        <span class="ep-logic-num">{step.num}</span>
+                        <p class="ep-logic-text">{step.title}</p>
                     </li>
                 {/each}
             </ol>
@@ -518,12 +541,15 @@
 
     <!-- 11. BOTTOM DARK CTA BANNER -->
     <section class="ep-cta-banner">
-        <div class="ep-container ep-cta-banner__inner">
+        <div class="container ep-cta-banner__inner">
             <div class="ep-cta-banner__text">
-                <h2 class="ep-cta-banner__title">{$t('power_centers_page.cta_title')}</h2>
+                <h2 class="title has-text-white has-text-weight-normal ep-cta-banner__title">
+                    {$t('power_centers_page.cta_title')}
+                </h2>
                 <div class="ep-cta-banner__contacts">
                     <a rel="external" href="tel:+74957907697" class="ep-cta-banner__link callibri_phone zphone">
-                        +7 (495) 790-76-97
+                        <Icon icon={faPhone} />
+                        <span>+7 (495) 790-76-97</span>
                     </a>
                     <span class="ep-cta-banner__dot" aria-hidden="true">·</span>
                     <a href="mailto:info@energy-plus.biz" class="ep-cta-banner__link">
@@ -537,7 +563,7 @@
                     <div slot="trigger" let:open>
                         <button
                             type="button"
-                            class="ep-btn-primary"
+                            class="button is-primary is-large is-raunded ep-cta-btn"
                             on:click={() => { bottomSubmitted = false; open(); }}
                         >
                             {$t('power_centers_page.cta_button')}
@@ -566,34 +592,27 @@
 </main>
 
 <style lang="scss">
-    $ep-orange: #ff6600;
-    $ep-orange-hover: #e85a00;
-    $ep-dark: #1e2b37;
-    $ep-dark-deep: #15202b;
-    $ep-text: #1f2937;
-    $ep-muted: #5b6573;
-    $ep-bg-gray: #f6f7f9;
-    $ep-border: #e2e6ed;
+    /* Site design tokens matching variables.scss, global.scss, project-carousel.scss, and proektirovanie-avtonomnyh-kotelnyh.svelte */
+    $ep-primary: #f86923;
+    $ep-orange: #f60;
+    $ep-dark: #353535;
+    $ep-dark-deep: #2b2b2b;
+    $ep-text: #383838;
+    $ep-heading: #222222;
+    $ep-muted: #555555;
+    $ep-bg-gray: #f2f2f2;
+    $ep-bg-soft: #fbfbfb;
+    $ep-border: #ededed;
+    $ep-border-strong: #dbdbdb;
 
     .ep-page {
         color: $ep-text;
-        line-height: 1.65;
+        line-height: 1.8;
         background-color: #ffffff;
     }
 
-    .ep-container {
-        width: 100%;
-        max-width: 1240px;
-        margin: 0 auto;
-        padding: 0 24px;
-
-        @media (max-width: 640px) {
-            padding: 0 16px;
-        }
-    }
-
     .ep-section {
-        padding: 64px 0;
+        padding: 5.25rem 1.5rem 4.25rem;
 
         &--white {
             background-color: #ffffff;
@@ -604,104 +623,98 @@
         }
 
         &--tight {
-            padding: 36px 0;
+            padding: 3rem 1.5rem;
         }
 
-        &--pt0 {
-            padding-top: 12px;
+        &--pt-tight {
+            padding-top: 2.5rem;
         }
 
         @media (max-width: 768px) {
-            padding: 44px 0;
+            padding: 4rem 1rem 3rem;
 
             &--tight {
-                padding: 28px 0;
+                padding: 2rem 1rem;
             }
 
-            &--pt0 {
-                padding-top: 8px;
+            &--pt-tight {
+                padding-top: 2rem;
             }
         }
     }
 
-    .ep-accent-bar {
-        width: 44px;
-        height: 4px;
-        background-color: $ep-orange;
-        border-radius: 2px;
-        margin-bottom: 16px;
-    }
-
+    /* Section headings: matches global .title + .titlefor + proektirovanie-avtonomnyh-kotelnyh h2 */
     .ep-heading {
-        font-size: 32px;
-        font-weight: 800;
-        color: #1a1f25;
-        line-height: 1.2;
-        margin: 0 0 28px;
-        letter-spacing: -0.015em;
+        font-size: 34px;
+        font-weight: 500;
+        color: $ep-heading;
+        line-height: 1.25;
+        text-transform: uppercase;
+        margin: 0 0 2rem;
+        padding-bottom: 0;
 
         &--compact {
-            margin-bottom: 10px;
+            margin-bottom: 0.75rem;
         }
 
         @media (max-width: 768px) {
-            font-size: 25px;
-            margin-bottom: 20px;
+            font-size: 26px;
+            margin-bottom: 1.5rem;
 
             &--compact {
-                margin-bottom: 8px;
+                margin-bottom: 0.65rem;
             }
         }
     }
 
-    .ep-lead-muted {
-        font-size: 16px;
-        color: $ep-muted;
+    .ep-section-head {
+        margin-bottom: 2.75rem;
+    }
+
+    .ep-lead {
+        font-size: 18px;
+        color: $ep-text;
+        line-height: 1.65;
         margin: 0;
-        line-height: 1.55;
+
+        @media (max-width: 768px) {
+            font-size: 16px;
+        }
     }
 
     .ep-footnote {
-        font-size: 13.5px;
-        color: #6b7280;
-        margin-top: 14px;
-        line-height: 1.5;
+        font-size: 15px;
+        color: $ep-muted;
+        margin-top: 1rem;
+        line-height: 1.6;
     }
 
-    /* Primary pill CTA button */
-    .ep-btn-primary {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background-color: $ep-orange;
-        color: #ffffff;
-        font-size: 16px;
-        font-weight: 700;
-        border: none;
-        border-radius: 999px;
-        padding: 15px 36px;
-        cursor: pointer;
-        transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
-        box-shadow: 0 8px 22px rgba(255, 102, 0, 0.28);
+    /* Site pill buttons: matches .button.is-primary.is-raunded on reference page */
+    .is-raunded {
+        border-radius: 30px;
+    }
+
+    .ep-cta-btn {
+        border-radius: 30px;
+        font-size: 1.25rem;
+        font-weight: 400;
+        height: auto;
+        padding: 0.65em 2.2em;
+        transition: background-color 0.2s ease, box-shadow 0.2s ease;
 
         &:hover {
-            background-color: $ep-orange-hover;
-            transform: translateY(-1px);
-            box-shadow: 0 10px 26px rgba(255, 102, 0, 0.38);
-        }
-
-        &:active {
-            transform: translateY(0);
-        }
-
-        &:focus-visible {
-            outline: 3px solid #ffffff;
-            outline-offset: 2px;
+            box-shadow: 0 3px 20px rgba(255, 102, 0, 0.35);
         }
 
         &--sm {
-            padding: 12px 28px;
-            font-size: 15px;
+            font-size: 1.1rem;
+            padding: 0.6em 1.9em;
+        }
+
+        @media (max-width: 480px) {
+            width: 100%;
+            font-size: 1.05rem;
+            padding: 0.65em 1.5em;
         }
     }
 
@@ -710,16 +723,13 @@
         position: relative;
         background-color: $ep-dark;
         background-image: url('/images/energocentri/hero-bg.jpg');
-        background-position: center;
+        background-position: right center;
         background-size: cover;
         background-repeat: no-repeat;
-        min-height: 520px;
-        display: flex;
-        align-items: center;
         overflow: hidden;
 
         @media (max-width: 768px) {
-            min-height: 440px;
+            background-position: 78% center;
         }
     }
 
@@ -727,102 +737,143 @@
         position: absolute;
         inset: 0;
         background: linear-gradient(
-            95deg,
-            rgba(21, 32, 43, 0.92) 0%,
-            rgba(21, 32, 43, 0.78) 48%,
-            rgba(21, 32, 43, 0.42) 100%
+            90deg,
+            rgba(38, 38, 38, 0.88) 0%,
+            rgba(38, 38, 38, 0.74) 48%,
+            rgba(38, 38, 38, 0.14) 100%
         );
+
+        @media (max-width: 768px) {
+            background: rgba(38, 38, 38, 0.78);
+        }
     }
 
-    .ep-hero__inner {
+    .ep-hero__body {
         position: relative;
         z-index: 2;
-        padding-top: 56px;
-        padding-bottom: 56px;
+        padding: 6.5rem 1.5rem 5rem;
+
+        @media (max-width: 768px) {
+            padding: 4.5rem 1rem 3.5rem;
+        }
     }
 
     .ep-hero__content {
-        max-width: 650px;
         color: #ffffff;
-    }
-
-    .ep-hero__badge {
-        display: inline-block;
-        background-color: $ep-orange;
-        color: #ffffff;
-        font-size: 13.5px;
-        font-weight: 700;
-        line-height: 1.35;
-        padding: 9px 18px;
-        border-radius: 8px;
-        margin-bottom: 22px;
-        box-shadow: 0 6px 18px rgba(255, 102, 0, 0.3);
     }
 
     .ep-hero__title {
-        font-size: 54px;
-        font-weight: 800;
-        color: #ffffff;
-        line-height: 1.08;
-        margin: 0 0 16px;
-        letter-spacing: -0.02em;
+        font-size: 40px;
+        font-weight: 400;
+        line-height: 1.2;
+        text-transform: uppercase;
+        margin: 0 0 1.1rem;
+        padding-bottom: 0;
 
         @media (max-width: 768px) {
-            font-size: 38px;
+            font-size: 30px;
         }
     }
 
     .ep-hero__subtitle {
-        font-size: 24px;
-        font-weight: 700;
-        color: #f3f6fa;
-        line-height: 1.32;
-        margin: 0 0 14px;
+        font-size: 22px;
+        font-weight: 400;
+        color: #ffffff;
+        line-height: 1.4;
+        margin: 0 0 0.85rem;
 
         @media (max-width: 768px) {
-            font-size: 20px;
+            font-size: 19px;
         }
     }
 
     .ep-hero__desc {
-        font-size: 16.5px;
-        color: rgba(255, 255, 255, 0.86);
-        line-height: 1.55;
-        margin: 0 0 30px;
-        max-width: 540px;
+        font-size: 18px;
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.9);
+        line-height: 1.65;
+        margin: 0 0 1.15rem;
+        max-width: 560px;
+
+        @media (max-width: 768px) {
+            font-size: 16px;
+        }
+    }
+
+    .ep-hero__badge {
+        display: inline-block;
+        border-left: 3px solid $ep-orange;
+        padding: 2px 0 2px 12px;
+        font-size: 14px;
+        font-weight: 400;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: rgba(255, 255, 255, 0.9);
+        line-height: 1.4;
+        margin: 0 0 1.9rem;
+    }
+
+    .ep-hero__phone {
+        margin-top: 1.5rem;
+        margin-bottom: 0;
+        font-size: 1.25rem;
+        font-weight: 400;
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #ffffff;
+            text-decoration: none;
+
+            &:hover {
+                color: $ep-primary;
+            }
+        }
     }
 
     /* ===== 2. CALLOUT ===== */
     .ep-callout {
         background-color: $ep-bg-gray;
-        border-left: 4px solid $ep-orange;
-        border-radius: 10px;
-        padding: 26px 30px;
+        border-left: 5px solid $ep-orange;
+        border-radius: 4px;
+        padding: 24px 28px;
 
         @media (max-width: 640px) {
-            padding: 20px 18px;
+            padding: 18px 16px;
         }
     }
 
     .ep-callout__title {
-        font-size: 17px;
-        font-weight: 700;
-        color: #1a1f25;
+        font-size: 20px;
+        font-weight: 500;
+        color: $ep-heading;
         margin: 0 0 8px;
+        line-height: 1.4;
+
+        @media (max-width: 768px) {
+            font-size: 18px;
+        }
     }
 
     .ep-callout__text {
-        font-size: 15.5px;
-        color: #374151;
+        font-size: 18px;
+        color: $ep-text;
         margin: 0;
-        line-height: 1.65;
+        line-height: 1.75;
+        text-align: justify;
+
+        @media (max-width: 768px) {
+            font-size: 16px;
+            text-align: left;
+        }
     }
 
     /* ===== 3. 5 REASONS ===== */
     .ep-reasons-grid {
         display: grid;
         grid-template-columns: repeat(5, 1fr);
-        gap: 18px;
+        gap: 20px;
 
         @media (max-width: 1120px) {
             grid-template-columns: repeat(3, 1fr);
@@ -839,16 +890,11 @@
 
     .ep-reason-card {
         background: #ffffff;
-        border: 1px solid #ebeff4;
-        border-radius: 12px;
+        border: 1px solid $ep-border;
+        border-radius: 6px;
         padding: 22px 18px;
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-
-        &:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
-        }
+        margin-bottom: 0;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
     }
 
     .ep-reason-card__num {
@@ -858,27 +904,27 @@
         border: 2px solid $ep-orange;
         color: $ep-orange;
         font-size: 14px;
-        font-weight: 700;
+        font-weight: 600;
         display: flex;
         align-items: center;
         justify-content: center;
-        margin-bottom: 16px;
+        margin-bottom: 14px;
     }
 
     .ep-reason-card__title {
-        font-size: 15.5px;
-        font-weight: 700;
-        color: #1a1f25;
-        line-height: 1.32;
-        margin: 0 0 10px;
+        font-size: 17px;
+        font-weight: 500;
+        color: $ep-heading;
+        line-height: 1.35;
+        margin: 0 0 8px;
         overflow-wrap: break-word;
         hyphens: auto;
     }
 
     .ep-reason-card__text {
-        font-size: 13.5px;
+        font-size: 15px;
         color: $ep-muted;
-        line-height: 1.5;
+        line-height: 1.55;
         margin: 0;
     }
 
@@ -886,7 +932,7 @@
     .ep-table-wrapper {
         overflow-x: auto;
         max-width: 100%;
-        border-radius: 12px;
+        border-radius: 6px;
 
         &:focus-visible {
             outline: 2px solid $ep-orange;
@@ -895,8 +941,7 @@
     }
 
     .ep-table-wrapper--selection {
-        border: 1px solid $ep-border;
-        box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+        border: 1px solid $ep-border-strong;
         background: #ffffff;
     }
 
@@ -904,7 +949,7 @@
         width: 100%;
         border-collapse: separate;
         border-spacing: 0;
-        font-size: 14.5px;
+        font-size: 15.5px;
         background: #ffffff;
 
         thead {
@@ -913,13 +958,13 @@
             z-index: 2;
 
             th {
-                background-color: $ep-orange;
+                background-color: $ep-primary;
                 color: #ffffff;
-                font-weight: 700;
-                font-size: 14.5px;
+                font-weight: 500;
+                font-size: 15.5px;
                 text-align: center;
-                padding: 16px 14px;
-                border-right: 1px solid rgba(255, 255, 255, 0.22);
+                padding: 15px 14px;
+                border-right: 1px solid rgba(255, 255, 255, 0.25);
                 vertical-align: middle;
 
                 &:last-child {
@@ -933,7 +978,7 @@
                 transition: background-color 0.15s ease;
 
                 &:hover {
-                    background-color: #fff9f5;
+                    background-color: #fff6f0;
                 }
 
                 &:last-child th,
@@ -944,12 +989,12 @@
 
             th,
             td {
-                padding: 15px 16px;
+                padding: 14px 16px;
                 border-bottom: 1px solid $ep-border;
-                border-right: 1px solid #eef1f5;
+                border-right: 1px solid $ep-border;
                 vertical-align: middle;
-                line-height: 1.45;
-                color: #2c3440;
+                line-height: 1.5;
+                color: $ep-text;
 
                 &:last-child {
                     border-right: none;
@@ -957,16 +1002,20 @@
             }
 
             th.ep-selection-table__task {
-                background-color: #fafbfc;
-                font-weight: 700;
-                color: #1a1f25;
+                background-color: $ep-bg-soft;
+                font-weight: 500;
+                color: $ep-heading;
                 text-align: left;
-                width: 21%;
+                width: 22%;
             }
         }
     }
 
     /* ===== 5. GPU PRICE LIST ===== */
+    #price-list {
+        scroll-margin-top: 4.5rem;
+    }
+
     .ep-price-header {
         display: flex;
         align-items: flex-end;
@@ -982,36 +1031,52 @@
 
     .ep-brand-tabs {
         display: inline-flex;
-        background: #e9edf2;
+        background: #e2e2e2;
         padding: 4px;
-        border-radius: 10px;
+        border-radius: 30px;
         gap: 4px;
         flex-wrap: wrap;
+        max-width: 100%;
+
+        @media (max-width: 480px) {
+            flex-wrap: nowrap;
+            width: 100%;
+            gap: 2px;
+            padding: 3px;
+        }
     }
 
     .ep-brand-tab {
         border: none;
         background: transparent;
-        color: #475569;
-        font-size: 14px;
-        font-weight: 600;
-        padding: 9px 16px;
-        border-radius: 8px;
+        color: $ep-text;
+        font-size: 14.5px;
+        font-weight: 500;
+        padding: 8px 18px;
+        border-radius: 30px;
         cursor: pointer;
         transition: all 0.2s ease;
+        white-space: nowrap;
+
+        @media (max-width: 480px) {
+            flex: 1 1 auto;
+            font-size: 12px;
+            padding: 8px 8px;
+            text-align: center;
+        }
 
         &:hover {
-            color: #1a1f25;
+            color: $ep-heading;
         }
 
         &.is-active {
             background: #ffffff;
-            color: #1a1f25;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+            color: $ep-heading;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
         }
 
         &--weichai.is-active {
-            background: $ep-orange;
+            background: $ep-primary;
             color: #ffffff;
         }
 
@@ -1023,9 +1088,9 @@
 
     .ep-price-card {
         background: #ffffff;
-        border: 1px solid $ep-border;
-        border-radius: 14px;
-        box-shadow: 0 10px 32px rgba(15, 23, 42, 0.06);
+        border: 1px solid $ep-border-strong;
+        border-radius: 6px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
         overflow: hidden;
     }
 
@@ -1038,7 +1103,7 @@
         width: 100%;
         border-collapse: separate;
         border-spacing: 0;
-        font-size: 15px;
+        font-size: 15.5px;
         font-variant-numeric: tabular-nums;
         background: #ffffff;
 
@@ -1051,10 +1116,10 @@
         .ep-price-table__power-head {
             background-color: $ep-dark-deep;
             color: #ffffff;
-            font-weight: 700;
-            font-size: 14.5px;
+            font-weight: 500;
+            font-size: 15px;
             text-align: left;
-            padding: 16px 20px;
+            padding: 15px 20px;
             vertical-align: middle;
             border-right: 1px solid rgba(255, 255, 255, 0.14);
             min-width: 155px;
@@ -1065,14 +1130,15 @@
 
         .ep-price-table__brand-head {
             color: #ffffff;
-            font-weight: 800;
-            font-size: 15.5px;
+            font-weight: 500;
+            font-size: 16px;
+            text-transform: uppercase;
             text-align: center;
-            padding: 13px 16px;
+            padding: 12px 16px;
             letter-spacing: 0.02em;
 
             &--weichai {
-                background-color: $ep-orange;
+                background-color: $ep-primary;
                 border-right: 2px solid #ffffff;
             }
 
@@ -1082,32 +1148,32 @@
         }
 
         .ep-price-table__sub-head {
-            font-size: 13px;
-            font-weight: 700;
+            font-size: 13.5px;
+            font-weight: 600;
             text-align: right;
             padding: 11px 16px;
             line-height: 1.3;
-            border-bottom: 1px solid $ep-border;
+            border-bottom: 1px solid $ep-border-strong;
             white-space: nowrap;
 
             span {
                 display: block;
-                font-size: 11.5px;
-                font-weight: 500;
-                opacity: 0.78;
+                font-size: 12px;
+                font-weight: 400;
+                opacity: 0.8;
                 margin-top: 2px;
             }
 
             &--weichai {
-                background-color: #fff4ec;
-                color: #9a3412;
-                border-right: 1px solid #f7dfd0;
+                background-color: #fff2ea;
+                color: #9c3b09;
+                border-right: 1px solid #f4dfd2;
             }
 
             &--mwm {
-                background-color: #eef2f6;
+                background-color: #efefef;
                 color: $ep-dark;
-                border-right: 1px solid #dce3eb;
+                border-right: 1px solid #dedede;
 
                 &:last-child {
                     border-right: none;
@@ -1116,7 +1182,7 @@
         }
 
         .ep-price-table__group-end {
-            border-right: 2px solid #cbd5e1 !important;
+            border-right: 2px solid #c9c9c9 !important;
         }
 
         &.is-single-brand .ep-price-table__group-end {
@@ -1129,35 +1195,35 @@
                 transition: background-color 0.14s ease;
 
                 &:nth-child(even) {
-                    background-color: #fafbfd;
+                    background-color: $ep-bg-soft;
 
                     th.ep-price-table__power-cell {
-                        background-color: #fafbfd;
+                        background-color: $ep-bg-soft;
                     }
                 }
 
                 &:hover {
-                    background-color: #fff6ef;
+                    background-color: #fff4ec;
 
                     th.ep-price-table__power-cell {
-                        background-color: #fff6ef;
+                        background-color: #fff4ec;
                     }
                 }
 
                 &.is-selected {
-                    background-color: #ffefe2;
+                    background-color: #ffe8d9;
 
                     th.ep-price-table__power-cell {
-                        background-color: #ffefe2;
+                        background-color: #ffe8d9;
                     }
 
                     .ep-power-pill {
-                        background-color: $ep-orange;
+                        background-color: $ep-primary;
                         color: #ffffff;
-                        border-color: $ep-orange;
+                        border-color: $ep-primary;
 
                         small {
-                            color: rgba(255, 255, 255, 0.9);
+                            color: rgba(255, 255, 255, 0.92);
                         }
                     }
                 }
@@ -1173,22 +1239,22 @@
                 left: 0;
                 z-index: 2;
                 background-color: #ffffff;
-                padding: 13px 20px;
-                border-bottom: 1px solid #edf0f5;
-                border-right: 1px solid $ep-border;
+                padding: 12px 20px;
+                border-bottom: 1px solid $ep-border;
+                border-right: 1px solid $ep-border-strong;
                 text-align: left;
                 vertical-align: middle;
                 white-space: nowrap;
             }
 
             td.ep-price-table__num {
-                padding: 13px 16px;
+                padding: 12px 16px;
                 text-align: right;
                 vertical-align: middle;
-                border-bottom: 1px solid #edf0f5;
-                border-right: 1px solid #f1f4f8;
-                color: #334155;
-                font-weight: 500;
+                border-bottom: 1px solid $ep-border;
+                border-right: 1px solid $ep-border;
+                color: $ep-text;
+                font-weight: 400;
                 white-space: nowrap;
 
                 &:last-child {
@@ -1196,8 +1262,8 @@
                 }
 
                 &--primary {
-                    font-weight: 700;
-                    color: #111827;
+                    font-weight: 600;
+                    color: $ep-heading;
                 }
             }
         }
@@ -1207,19 +1273,19 @@
         display: inline-flex;
         align-items: baseline;
         gap: 5px;
-        font-weight: 800;
+        font-weight: 600;
         font-size: 15px;
         color: $ep-dark;
-        background-color: #f1f5f9;
-        border: 1px solid #dde4ee;
-        padding: 5px 12px;
-        border-radius: 8px;
+        background-color: $ep-bg-gray;
+        border: 1px solid $ep-border-strong;
+        padding: 4px 12px;
+        border-radius: 4px;
         transition: all 0.16s ease;
 
         small {
-            font-size: 12px;
-            font-weight: 600;
-            color: #64748b;
+            font-size: 12.5px;
+            font-weight: 400;
+            color: $ep-muted;
         }
     }
 
@@ -1229,8 +1295,8 @@
         justify-content: space-between;
         gap: 20px;
         padding: 18px 24px;
-        background: #f8fafc;
-        border-top: 1px solid $ep-border;
+        background: $ep-bg-soft;
+        border-top: 1px solid $ep-border-strong;
         flex-wrap: wrap;
 
         @media (max-width: 640px) {
@@ -1240,24 +1306,24 @@
 
     .ep-price-footer__hint {
         margin: 0;
-        font-size: 14.5px;
-        color: #475569;
+        font-size: 15.5px;
+        color: $ep-muted;
     }
 
     .ep-selected-badge {
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        font-size: 15px;
-        color: #1e293b;
-        background: #fff3e8;
-        border: 1px solid #fed7aa;
+        font-size: 16px;
+        color: $ep-heading;
+        background: #fff2ea;
+        border: 1px solid #f5cdb5;
         padding: 7px 14px;
-        border-radius: 8px;
+        border-radius: 4px;
 
         strong {
-            color: $ep-orange;
-            font-weight: 800;
+            color: $ep-primary;
+            font-weight: 600;
         }
     }
 
@@ -1266,7 +1332,7 @@
         display: grid;
         grid-template-columns: 1.35fr 0.95fr;
         gap: 44px;
-        align-items: start;
+        align-items: center;
 
         @media (max-width: 900px) {
             grid-template-columns: 1fr;
@@ -1275,28 +1341,33 @@
     }
 
     .ep-split__text p {
-        font-size: 16px;
-        color: #374151;
+        font-size: 18px;
+        color: $ep-text;
         margin: 0 0 18px;
-        line-height: 1.7;
+        line-height: 1.8;
+        text-align: justify;
 
         &:last-child {
             margin-bottom: 0;
+        }
+
+        @media (max-width: 768px) {
+            font-size: 16px;
+            text-align: left;
         }
     }
 
     .ep-energy-card {
         background-color: $ep-dark;
         color: #ffffff;
-        border-radius: 14px;
+        border-radius: 6px;
         padding: 28px 30px;
-        box-shadow: 0 12px 28px rgba(30, 43, 55, 0.16);
     }
 
     .ep-energy-card__heading {
-        font-size: 15px;
-        font-weight: 800;
-        letter-spacing: 0.05em;
+        font-size: 17px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
         text-transform: uppercase;
         color: #ffffff;
         margin: 0 0 22px;
@@ -1316,141 +1387,180 @@
 
             strong {
                 display: block;
-                font-size: 16px;
-                font-weight: 700;
+                font-size: 18px;
+                font-weight: 500;
                 color: #ffffff;
-                line-height: 1.3;
+                line-height: 1.35;
                 margin-bottom: 2px;
             }
 
             span {
                 display: block;
-                font-size: 13.5px;
-                color: #9fb0c2;
+                font-size: 15px;
+                color: #d5d5d5;
+                line-height: 1.45;
             }
         }
     }
 
     /* ===== 8. EFFICIENCY PROSE ===== */
     .ep-prose {
-        max-width: 980px;
+        max-width: 100%;
 
         p {
-            font-size: 16px;
-            color: #374151;
-            line-height: 1.72;
+            font-size: 18px;
+            color: $ep-text;
+            line-height: 1.8;
             margin: 0 0 16px;
+            text-align: justify;
 
             &:last-child {
                 margin-bottom: 0;
             }
+
+            @media (max-width: 768px) {
+                font-size: 16px;
+                text-align: left;
+            }
         }
     }
 
-    /* ===== 9. DESIGN SCOPE LIST ===== */
+    /* ===== 9. DESIGN SCOPE CHECK LIST (matches reference page) ===== */
     .ep-design-lead {
-        font-size: 16.5px;
-        font-weight: 700;
-        color: #1a1f25;
-        margin: 0 0 18px;
+        font-size: 18px;
+        font-weight: 500;
+        color: $ep-heading;
+        margin: 0 0 24px;
+        line-height: 1.6;
     }
 
-    .ep-bullet-list {
+    .ep-check-list {
         list-style: none;
         padding: 0;
         margin: 0;
         display: flex;
         flex-direction: column;
-        gap: 12px;
-        max-width: 980px;
+        gap: 18px;
+        max-width: 1040px;
 
         li {
-            position: relative;
-            padding-left: 22px;
-            font-size: 15.5px;
-            color: #2c3440;
-            line-height: 1.58;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            font-size: 18px;
+            color: $ep-text;
+            line-height: 1.65;
 
-            &::before {
-                content: '';
-                position: absolute;
-                left: 0;
-                top: 9px;
-                width: 8px;
-                height: 8px;
-                border-radius: 50%;
-                background-color: $ep-orange;
+            @media (max-width: 768px) {
+                font-size: 16px;
             }
         }
     }
 
-    /* ===== 10. 12-STEP WORK ALGORITHM ===== */
-    .ep-algo-grid {
+    .ep-check-icon {
+        flex: 0 0 24px;
+        width: 24px;
+        height: 24px;
+        margin-top: 3px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .ep-check-text {
+        flex: 1;
+    }
+
+    /* ===== 10. 12-STEP TIMELINE (matches site .logic__item style) ===== */
+    .ep-logic-grid {
         list-style: none;
         margin: 0;
         padding: 0;
+        scroll-margin-top: 5rem;
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        gap: 20px;
+        row-gap: 38px;
+        column-gap: 0;
 
         @media (max-width: 1024px) {
             grid-template-columns: repeat(3, 1fr);
         }
 
-        @media (max-width: 720px) {
+        @media (max-width: 680px) {
             grid-template-columns: repeat(2, 1fr);
-            gap: 14px;
+            row-gap: 30px;
         }
 
         @media (max-width: 460px) {
             grid-template-columns: 1fr;
+            row-gap: 24px;
         }
     }
 
-    .ep-algo-card {
+    .ep-logic-item {
         position: relative;
-        background: #ffffff;
-        border: 1px solid #ebeff4;
-        border-radius: 12px;
-        padding: 26px 18px;
+        padding: 0 14px;
         display: flex;
         flex-direction: column;
         align-items: center;
         text-align: center;
-        min-height: 136px;
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
 
-        &:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+        /* Horizontal dashed connector matching proektirovanie-avtonomnyh-kotelnyh.svelte */
+        &::after {
+            content: '';
+            display: block;
+            position: absolute;
+            top: 21px;
+            left: 50%;
+            width: 100%;
+            border-bottom: 2px dashed $ep-text;
+            opacity: 0.4;
+            z-index: 0;
         }
 
-        &.has-arrow::after {
-            content: '›';
-            position: absolute;
-            right: -15px;
-            top: 44px;
-            color: $ep-orange;
-            font-size: 24px;
-            font-weight: 700;
-            line-height: 1;
-            pointer-events: none;
+        &:nth-child(4n)::after,
+        &:last-child::after {
+            display: none;
+        }
 
-            @media (max-width: 1024px) {
+        @media (max-width: 1024px) {
+            &:nth-child(4n)::after {
+                display: block;
+            }
+            &:nth-child(3n)::after,
+            &:last-child::after {
                 display: none;
+            }
+        }
+
+        @media (max-width: 680px) {
+            &:nth-child(3n)::after {
+                display: block;
+            }
+            &:nth-child(2n)::after,
+            &:last-child::after {
+                display: none;
+            }
+        }
+
+        @media (max-width: 460px) {
+            &::after {
+                display: none !important;
             }
         }
     }
 
-    .ep-algo-card__num {
-        width: 36px;
-        height: 36px;
+    .ep-logic-num {
+        position: relative;
+        z-index: 1;
+        width: 44px;
+        height: 44px;
         border-radius: 50%;
-        background-color: $ep-orange;
-        color: #ffffff;
-        font-size: 14px;
-        font-weight: 700;
+        background: #ffffff;
+        border: 4px solid $ep-orange;
+        color: $ep-dark;
+        font-size: 15px;
+        font-weight: 600;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -1458,18 +1568,24 @@
         flex-shrink: 0;
     }
 
-    .ep-algo-card__title {
-        font-size: 15px;
-        font-weight: 700;
-        color: #1a1f25;
-        line-height: 1.38;
+    .ep-logic-text {
+        font-size: 16px;
+        font-weight: 400;
+        color: $ep-heading;
+        line-height: 1.45;
+        margin: 0;
+        max-width: 220px;
     }
 
     /* ===== 11. BOTTOM DARK CTA BANNER ===== */
     .ep-cta-banner {
         background-color: $ep-dark;
         color: #ffffff;
-        padding: 46px 0;
+        padding: 3.5rem 1.5rem;
+
+        @media (max-width: 768px) {
+            padding: 2.75rem 1rem;
+        }
     }
 
     .ep-cta-banner__inner {
@@ -1481,45 +1597,49 @@
     }
 
     .ep-cta-banner__title {
-        font-size: 28px;
-        font-weight: 800;
+        font-size: 32px;
+        font-weight: 400;
+        text-transform: uppercase;
         color: #ffffff;
-        margin: 0 0 8px;
-        line-height: 1.2;
+        margin: 0 0 10px;
+        padding-bottom: 0;
+        line-height: 1.25;
 
         @media (max-width: 640px) {
-            font-size: 23px;
+            font-size: 24px;
         }
     }
 
     .ep-cta-banner__contacts {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 12px;
         flex-wrap: wrap;
-        font-size: 16px;
-        color: #b4c2d1;
+        font-size: 18px;
+        color: #d5d5d5;
     }
 
     .ep-cta-banner__link {
-        color: #d6e0ea;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #ffffff;
         text-decoration: none;
         transition: color 0.15s ease;
 
         &:hover {
-            color: $ep-orange;
+            color: $ep-primary;
         }
     }
 
     .ep-cta-banner__dot {
-        color: #64748b;
+        color: #8c8c8c;
     }
 
     /* ===== RESPONSIVE STACKED CARDS FOR TABLES ===== */
     @media (max-width: 720px) {
         .ep-table-wrapper--selection {
             border: none;
-            box-shadow: none;
             background: transparent;
         }
 
@@ -1541,16 +1661,15 @@
 
             tbody tr {
                 margin-bottom: 14px;
-                border: 1px solid $ep-border;
-                border-radius: 10px;
+                border: 1px solid $ep-border-strong;
+                border-radius: 6px;
                 overflow: hidden;
                 background: #ffffff;
-                box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
             }
 
             tbody th.ep-selection-table__task {
                 width: 100%;
-                background: $ep-orange;
+                background: $ep-primary;
                 color: #ffffff;
                 padding: 12px 14px;
                 border-right: none;
@@ -1560,16 +1679,16 @@
             tbody td {
                 padding: 10px 14px;
                 border-right: none;
-                border-bottom: 1px solid #eef1f5;
+                border-bottom: 1px solid $ep-border;
 
                 &::before {
                     content: attr(data-label);
                     display: block;
-                    font-size: 11.5px;
-                    font-weight: 700;
+                    font-size: 12px;
+                    font-weight: 600;
                     text-transform: uppercase;
                     letter-spacing: 0.03em;
-                    color: #64748b;
+                    color: $ep-muted;
                     margin-bottom: 3px;
                 }
             }
@@ -1599,8 +1718,8 @@
             tbody tr {
                 margin: 12px;
                 width: auto;
-                border: 1px solid $ep-border;
-                border-radius: 10px;
+                border: 1px solid $ep-border-strong;
+                border-radius: 6px;
                 overflow: hidden;
                 background: #ffffff;
             }
@@ -1614,11 +1733,11 @@
 
                 .ep-power-pill {
                     background: rgba(255, 255, 255, 0.12);
-                    border-color: rgba(255, 255, 255, 0.2);
+                    border-color: rgba(255, 255, 255, 0.25);
                     color: #ffffff;
 
                     small {
-                        color: #cbd5e1;
+                        color: #dcdcdc;
                     }
                 }
             }
@@ -1635,9 +1754,9 @@
 
                 &::before {
                     content: attr(data-label);
-                    font-size: 13px;
+                    font-size: 13.5px;
                     font-weight: 500;
-                    color: #64748b;
+                    color: $ep-muted;
                     text-align: left;
                 }
             }

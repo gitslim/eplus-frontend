@@ -42,7 +42,7 @@
                 <path d="M 0 1 L 9 5 L 0 9 z" fill="#1F6AA5" />
             </marker>
             <marker id="epArrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                <path d="M 0 1 L 9 5 L 0 9 z" fill="#EA580C" />
+                <path d="M 0 1 L 9 5 L 0 9 z" fill="#F86923" />
             </marker>
         </defs>
 
@@ -107,7 +107,7 @@
         <path d="M 464 150 L 504 150 L 504 82 L 560 82" fill="none" stroke="#1F6AA5" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#epArrowBlue)" />
 
         <!-- Orange Branched Path: Engine -> Heat Exchanger -->
-        <path d="M 464 186 L 504 186 L 504 252 L 560 252" fill="none" stroke="#EA580C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#epArrowOrange)" />
+        <path d="M 464 186 L 504 186 L 504 252 L 560 252" fill="none" stroke="#F86923" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#epArrowOrange)" />
 
         <!-- ===== 3A. GENERATOR (TOP) ===== -->
         <g transform="translate(580, 26)">
@@ -167,34 +167,34 @@
         <!-- ===== 3B. HEAT EXCHANGER (BOTTOM) ===== -->
         <g transform="translate(580, 198)">
             <!-- Top inlet nozzle -->
-            <path d="M 42 20 L 42 8 Q 42 0 50 0 L 62 0" fill="none" stroke="#EA580C" stroke-width="8" stroke-linecap="round" />
+            <path d="M 42 20 L 42 8 Q 42 0 50 0 L 62 0" fill="none" stroke="#F86923" stroke-width="8" stroke-linecap="round" />
             <!-- Cylindrical heat exchanger tank -->
             <rect x="20" y="20" width="134" height="58" rx="22" fill="url(#epSteelLight)" stroke="#475569" stroke-width="1.6" />
             <!-- End weld seams -->
             <line x1="42" y1="21" x2="42" y2="77" stroke="#64748B" stroke-width="2" />
             <line x1="132" y1="21" x2="132" y2="77" stroke="#64748B" stroke-width="2" />
             <!-- Internal heat coil accent -->
-            <path d="M 56 49 Q 66 36 76 49 T 96 49 T 116 49" fill="none" stroke="#EA580C" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M 56 49 Q 66 36 76 49 T 96 49 T 116 49" fill="none" stroke="#F86923" stroke-width="3.2" stroke-linecap="round" />
             <!-- Supports -->
             <rect x="44" y="76" width="16" height="14" rx="2" fill="#475569" />
             <rect x="114" y="76" width="16" height="14" rx="2" fill="#475569" />
             <!-- Base plate -->
-            <rect x="24" y="88" width="126" height="9" rx="3" fill="#EA580C" />
+            <rect x="24" y="88" width="126" height="9" rx="3" fill="#F86923" />
         </g>
         <text x="668" y="320" text-anchor="middle" class="lbl-title lbl-orange">{$t('power_centers_page.scheme_hx_title')}</text>
         <text x="668" y="339" text-anchor="middle" class="lbl-sub">{$t('power_centers_page.scheme_hx_sub')}</text>
 
         <!-- Orange Arrow: Heat Exchanger -> Thermal Energy -->
-        <line x1="760" y1="252" x2="836" y2="252" stroke="#EA580C" stroke-width="4" stroke-linecap="round" marker-end="url(#epArrowOrange)" />
+        <line x1="760" y1="252" x2="836" y2="252" stroke="#F86923" stroke-width="4" stroke-linecap="round" marker-end="url(#epArrowOrange)" />
 
         <!-- ===== 4B. THERMAL ENERGY / RADIATOR (BOTTOM RIGHT) ===== -->
         <g transform="translate(866, 194)">
             <!-- Rising heat waves -->
-            <path d="M 42 20 Q 36 12 42 4" fill="none" stroke="#EA580C" stroke-width="3" stroke-linecap="round" />
-            <path d="M 76 20 Q 70 12 76 4" fill="none" stroke="#EA580C" stroke-width="3" stroke-linecap="round" />
-            <path d="M 110 20 Q 104 12 110 4" fill="none" stroke="#EA580C" stroke-width="3" stroke-linecap="round" />
+            <path d="M 42 20 Q 36 12 42 4" fill="none" stroke="#F86923" stroke-width="3" stroke-linecap="round" />
+            <path d="M 76 20 Q 70 12 76 4" fill="none" stroke="#F86923" stroke-width="3" stroke-linecap="round" />
+            <path d="M 110 20 Q 104 12 110 4" fill="none" stroke="#F86923" stroke-width="3" stroke-linecap="round" />
             <!-- Left hot inlet pipe -->
-            <path d="M 0 38 L 16 38" stroke="#EA580C" stroke-width="7" stroke-linecap="round" />
+            <path d="M 0 38 L 16 38" stroke="#F86923" stroke-width="7" stroke-linecap="round" />
             <!-- Right return pipe -->
             <path d="M 136 84 L 154 84 L 154 96" fill="none" stroke="#2563EB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
             <!-- Radiator fins -->
@@ -215,9 +215,9 @@
 
 <style lang="scss">
     .scheme-card {
-        background: #f8f9fb;
-        border: 1px solid #e2e7ee;
-        border-radius: 14px;
+        background: #fbfbfb;
+        border: 1px solid #ededed;
+        border-radius: 6px;
         padding: 28px 24px 20px;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
@@ -232,18 +232,17 @@
         width: 100%;
         min-width: 680px;
         height: auto;
-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
 
     .lbl-title {
         font-size: 16px;
-        font-weight: 700;
+        font-weight: 600;
     }
 
     .lbl-sub {
-        font-size: 12.5px;
+        font-size: 13px;
         font-weight: 400;
-        fill: #64748b;
+        fill: #555555;
     }
 
     .lbl-green {
@@ -251,7 +250,7 @@
     }
 
     .lbl-dark {
-        fill: #1e293b;
+        fill: #353535;
     }
 
     .lbl-blue {
@@ -259,6 +258,6 @@
     }
 
     .lbl-orange {
-        fill: #ea580c;
+        fill: #d95314;
     }
 </style>
