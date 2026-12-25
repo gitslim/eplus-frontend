@@ -81,6 +81,9 @@
                         <li>
                           <a href="{p}/page/konteynernaya-kotelnaya">{$t('utility_pages.special_offers.item3')}</a>
                       </li>
+                        <li>
+                            <a href="{p}/page/energocentry-na-baze-gpu">{$t('utility_pages.special_offers.item4')}</a>
+                        </li>
                     </ul>
                 </div>
             </section>

@@ -227,6 +227,13 @@
                                     title="Контейнерная котельная в наличии">
                                 {$t('nav.container_boiler')}
                             </Link>
+                            <Link
+                                    cls="navbar-item"
+                                    path="page"
+                                    slug="energocentry-na-baze-gpu"
+                                    title="Энергоцентры на базе ГПУ">
+                                {$t('nav.gpu_power_centers')}
+                            </Link>
                         </div>
                     </div>
                 </div>
